@@ -5,14 +5,7 @@
 - Estudiante: Mauricio Andres Galaz Morales
 - Institución: INACAP
 - Asignatura: Big Data
-- Fecha: 03 de diciembre de 2026
 - Usuario GitHub: Maur05ky
-
-## Descripción
-
-Solución de procesamiento Near Real-Time (NRT)
-para analizar el abastecimiento de bicicletas en
-las estaciones Bicing de Barcelona, España.
 
 ## Fuente de datos
 
@@ -23,7 +16,7 @@ https://api.citybik.es/gbfs/2/bicing/station_status.json
 - AWS EC2 y Ubuntu
 - Docker y Hadoop
 - Apache Kafka
-- Apache Spark 2.4.0
+- Apache Spark
 - Python
 - Google Sheets
 - Google Looker Studio
@@ -64,17 +57,6 @@ Calcular los indicadores:
 Recuperar el JSON:
 
     sudo docker exec spark-master bash -lc 'cat /tmp/bicing_indicadores_Maur05ky/part-*.json' > resultados/indicadores.json
-
-## Procesamiento
-
-Spark Structured Streaming consume los mensajes
-de Kafka utilizando un esquema JSON explícito y
-un checkpoint independiente.
-
-El procesamiento analítico conserva la observación
-más reciente de cada estación según last_reported.
-En caso de empate, utiliza la partición y el offset
-como criterio de desempate consistente.
 
 ## Resultados obtenidos
 
